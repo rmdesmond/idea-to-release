@@ -723,11 +723,11 @@ A project that ships a Python command-line tool can release it as a wheel and an
 Depends on: none
 Issue: #195
 Done when:
-- [ ] `adapters/target/python-package.md` and `adapters/target/python-package/` define `package.build`, `package.verify`, `package.publish`, `install.describe` and `usage.describe`, and `scripts/check-adapters.sh` passes
-- [ ] `package.build` builds the sdist from a clean copy of the tag, then the wheel from that sdist, through the project's own PEP 517 build backend, needing only Python 3.11 or later. It stops if the built version isn't the tag's, and writes the release README and `install.sh` next to them
-- [ ] `package.verify` installs the wheel with `install.sh` into a throw-away prefix, in a virtual environment of its own, then runs each console command's `--help` and the project's `tests/smoke.sh` against the installed commands, and checks the sdist and the release README
-- [ ] A script test builds and verifies a fixture package with an in-tree build backend, so it needs no network, and checks the failure cases. It runs in this repository's `unit` stage
-- [ ] The README lists the new target
+- [x] `adapters/target/python-package.md` and `adapters/target/python-package/` define `package.build`, `package.verify`, `package.publish`, `install.describe` and `usage.describe`, and `scripts/check-adapters.sh` passes
+- [x] `package.build` builds the sdist from a clean copy of the tag, then the wheel from that sdist, through the project's own PEP 517 build backend, needing only Python 3.11 or later. It stops if the built version isn't the tag's, and writes the release README and `install.sh` next to them
+- [x] `package.verify` installs the wheel with `install.sh` into a throw-away prefix, in a virtual environment of its own, then runs each console command's `--help` and the project's `tests/smoke.sh` against the installed commands, and checks the sdist and the release README
+- [x] A script test builds and verifies a fixture package with an in-tree build backend, so it needs no network, and checks the failure cases. It runs in this repository's `unit` stage
+- [x] The README lists the new target
 
 ### T-071: Release v0.7.0
 Depends on: T-070
