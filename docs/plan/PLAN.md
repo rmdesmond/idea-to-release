@@ -1,6 +1,6 @@
 # Plan: idea-to-release
 
-Status: accepted 2026-11-28
+Status: draft
 
 idea-to-release is a set of agent skills that take a software project from a rough idea to a tagged release, with a person confirming the steps that matter. Each task keeps a permanent ID from the plan through its issue and change request to the notes of the release that shipped it. It's for developers working with a coding agent (built and tested with Claude Code).
 
@@ -58,6 +58,9 @@ In (v0.6.0, M10):
 - A `local` forge adapter for a project with no hosting service: the repository is plain git on one machine, with no remote. Change requests are records in the tracker store, the maintainer merges them with the adapter's `merge.sh`, and git hooks guard the default branch
 - A `local` tracker adapter: issues, labels, milestones, change requests and releases in a store outside the repository, a git repository of its own, found through `tracker_path` in the config (default `../<repo>-tracker`)
 - The skills work from idea to release on a project with the local forge and tracker
+
+In (v0.7.0, M11):
+- A fourth target adapter, `python-package`, for Python command-line tools shipped as a wheel and an sdist, built through the project's own PEP 517 build backend with nothing but Python. It was written for the `local-repo-ui` project (#195)
 
 Out (v0.6.0):
 - Mixing a local adapter with a hosted one (the `github` forge with the `local` tracker, say)
@@ -709,3 +712,25 @@ Depends on: T-068
 Done when:
 - [x] `cut-release` publishes v0.6.0 after both confirmations, with the plugin manifests at 0.6.0
 - [x] A fresh install of the plugin gets v0.6.0, with `adapters/forge/local.md` and `adapters/tracker/local.md` in it
+
+## M11: Python packages
+
+Release: v0.7.0
+
+A project that ships a Python command-line tool can release it as a wheel and an sdist through the `python-package` target, and v0.7.0 is released with it.
+
+### T-070: Add the python-package target
+Depends on: none
+Issue: #195
+Done when:
+- [ ] `adapters/target/python-package.md` and `adapters/target/python-package/` define `package.build`, `package.verify`, `package.publish`, `install.describe` and `usage.describe`, and `scripts/check-adapters.sh` passes
+- [ ] `package.build` builds the sdist from a clean copy of the tag, then the wheel from that sdist, through the project's own PEP 517 build backend, needing only Python 3.11 or later. It stops if the built version isn't the tag's, and writes the release README and `install.sh` next to them
+- [ ] `package.verify` installs the wheel with `install.sh` into a throw-away prefix, in a virtual environment of its own, then runs each console command's `--help` and the project's `tests/smoke.sh` against the installed commands, and checks the sdist and the release README
+- [ ] A script test builds and verifies a fixture package with an in-tree build backend, so it needs no network, and checks the failure cases. It runs in this repository's `unit` stage
+- [ ] The README lists the new target
+
+### T-071: Release v0.7.0
+Depends on: T-070
+Done when:
+- [ ] `cut-release` publishes v0.7.0 after both confirmations, with the plugin manifests at 0.7.0
+- [ ] A fresh install of the plugin gets v0.7.0, with `adapters/target/python-package.md` in it
