@@ -732,5 +732,5 @@ Done when:
 ### T-071: Release v0.7.0
 Depends on: T-070
 Done when:
-- [ ] `cut-release` publishes v0.7.0 after both confirmations, with the plugin manifests at 0.7.0
-- [ ] A fresh install of the plugin gets v0.7.0, with `adapters/target/python-package.md` in it
+- [x] `cut-release` publishes v0.7.0 after both confirmations, with the plugin manifests at 0.7.0
+- [x] A fresh install of the plugin gets v0.7.0, with `adapters/target/python-package.md` in it
